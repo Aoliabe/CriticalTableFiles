@@ -1,0 +1,130 @@
+{
+ "format": "criticaltable-system",
+ "version": 1,
+ "name": "Regras básicas Tormenta20",
+ "rolls": {
+  "count": 1,
+  "die": 20,
+  "way": "total",
+  "success": 10,
+  "advantage": true,
+  "explode": false
+ },
+ "criticals": {
+  "threat": 20,
+  "sheetThreat": true,
+  "effect": "dice",
+  "times": 2,
+  "sheetTimes": true,
+  "confirm": false,
+  "missOn1": false
+ },
+ "measures": {
+  "unit": "m",
+  "diagonals": "double"
+ },
+ "resources": [
+  {
+   "name": "PV",
+   "color": "#e53935",
+   "kind": "bar",
+   "target": true
+  },
+  {
+   "name": "PM",
+   "color": "#1e88e5",
+   "kind": "bar",
+   "target": true
+  },
+  {
+   "name": "Defesa",
+   "color": "#43a047",
+   "kind": "value"
+  },
+  {
+   "name": "Elevação",
+   "color": "#fdd835",
+   "kind": "value"
+  },
+  {
+   "name": "PV Temp",
+   "color": "#8e24aa",
+   "kind": "bar",
+   "target": true
+  },
+  {
+   "name": "RD",
+   "color": "#fb8c00",
+   "kind": "value"
+  },
+  {
+   "name": "RD Fogo",
+   "color": "#00acc1",
+   "kind": "bar"
+  },
+  {
+   "name": "RD Frio",
+   "color": "#9e9e9e",
+   "kind": "value"
+  }
+ ],
+ "effects": [],
+ "targets": {
+  "players": "apply",
+  "defense": "HP",
+  "beats": "ge",
+  "margin": 0,
+  "types": [
+   "corte",
+   "perfutação",
+   "impacto"
+  ],
+  "elements": [
+   "fogo",
+   "frio",
+   "ar",
+   "ácido",
+   "eletricidade",
+   "terra",
+   "água",
+   "trevas",
+   "luz"
+  ],
+  "rules": [],
+  "order": "flat",
+  "save": "half",
+  "saveEffects": "none",
+  "attackFrom": [
+   "Luta",
+   "Pontaria"
+  ],
+  "damageFrom": [
+   "Força",
+   "Destreza",
+   "Inteligência",
+   "Sabedoria",
+   "Carisma"
+  ],
+  "saveFrom": [
+   "Acrobacia",
+   "Atletismo",
+   "Fortitude",
+   "Reflexos",
+   "Vontade"
+  ],
+  "soak": [
+   "PV Temp",
+   "PV"
+  ],
+  "marks": {
+   "steps": [],
+   "below": 1,
+   "every": 0
+  },
+  "armorDoes": "off",
+  "armorBy": "",
+  "armor": "",
+  "armorPc": "ask",
+  "armorNpc": "auto"
+ }
+}

@@ -11,6 +11,14 @@ initiative goes straight into Adventure → Turn order.
    (It is kept in your Google Drive/OneDrive like your other files.)
 3. Open the token's sheet. Click a gold button to roll.
 
+### An empty sheet for new characters
+
+A master can give the table a **model sheet** (Game master panel → System → Sheets → Model sheet): a fillable PDF, or a
+JSON sheet, or a sheet the table's converters read. A JSON sheet is emptied first: numbers go to 0, boxes off, words away,
+and the master says which sections keep their entries (attributes, skills) and which are each character's own lists
+(attacks, powers, gear), which start with none. Then, when adding a token, **+ Empty sheet** makes a new character on it, for
+masters and players alike; each character writes its own values on that same file. A token with no picture gets the chicken.
+
 ## The format
 
 ```json
@@ -51,11 +59,23 @@ Each entry:
 | `kind` | `"initiative"` (rolls into the turn order; a label starting with *Initiative*/*Iniciativa*/*Init* counts too) or `"attack"` (rolls to hit, then `damage`). |
 | `damage` | An attack's damage: `"1d8+3"`. Gets its own button. |
 | `threat`, `times` | An attack's critical: from this number on (default 20), and its multiplier (default 2). |
+| `text` | What is written about it (a power's description, a spell's details), up to 4000 characters; it opens under the entry when the label is clicked. Line breaks are kept. |
+| `parts` | What a total is made of, e.g. a skill: `[{ "label": "DEX", "of": "Dexterity" }, { "label": "½ level", "value": 8 }, { "label": "trained", "value": 6, "check": true, "on": true }]`. Each part has a `label` and either `of` (another entry's label: its `value`, or its `roll`) or a number `value`; `check` makes it a box, counted only when `on`. The entry's `roll` is the sum, worked out again whenever a part changes. Up to 12 parts. |
 
 **Token resources:** an entry whose `label` is the name of one of the table's resources (Game master panel → Tokens, e.g.
 `HP`, `PM`, `Defense`) fills it on the token when it's empty: a bar takes `value` and `max`, a single value takes `value`.
 
 **Effects:** the master's effects (System tab → Effects) change these rolls by name, as on PDF sheets.
 
+**Changing it at the table:** with the sheet's ✎ on, whoever plays the character can change any entry, tick boxes, add
+entries to a section (an attack in a section that has attacks), remove them, and write in the notes. The changes are kept
+for that character apart from the file (as typed PDF fields are), so the file stays as it came and a new export read
+again keeps them; they are matched by section title and label.
+
 Limits: 50 sections, 300 entries, labels up to 80 characters. Anything else in the file is ignored, so you can keep your
 own data in it too.
+
+## Files of other formats
+
+A table whose master added a converter script reads other character files (a Roll20 export…) as these sheets:
+see [sheet-converter-script.md](sheet-converter-script.md).

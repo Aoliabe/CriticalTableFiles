@@ -42,6 +42,8 @@ function convert(data) {
 - Throw an `Error` to refuse a file: its message is shown to the player (when no other script reads it).
 - Optionally, define `accepts(data)` returning `true` for the files that are this script's own (it may be `async`). Do,
   when the table may have other converters: without it the script is handed every file the ones before it don't take.
+- Each converter row has CHAR / NPC / MON toggles: a token's sheet is tried first with the converters for its kind (in a
+  system file, `"for": ["monster"]`; no `for`: all kinds). The model sheet is also set per kind.
 - What it returns is checked like any JSON sheet (the same limits: 50 sections, 300 entries…).
 
 ```js

@@ -82,7 +82,18 @@ Up to 50 bars or numbers shown on tokens. Each has a `name` (up to 20 characters
 
 ## effects
 
-What the effects add to or take from rolls, to put on tokens. Each has a `name` and its `mods`. Each mod has a `rollable` (the name of a roll as sheets show it) and a `value` (a whole number, not 0). Up to 100 on one token. An effect may also have a `duration` (turns once put on a token: a number up to 99, or dice rolled then, like `"1d4"` or `"d6+1"`), a `save` (the sheet roll its targets are asked to roll against it, like `"Fortitude"`, in a pop-up) and an `onSave` (the name of the effect put instead on those who make it; none: nothing put). Effects merge by name with the table's: one with the same name takes the file's mods, new ones are added, and the table's others stay. They also go into the master's effects file, when they have a cloud.
+What the effects add to or take from rolls, to put on tokens. Each has a `name` and its `mods`. Each mod has a `rollable` (the name of a roll as sheets show it) and a `value`: a whole number, not 0, or dice added to the roll (`"1d4"`, `"-1d6"`). Up to 100 on one token. An effect may also have a `duration` (turns once put on a token: a number up to 99, or dice rolled then, like `"1d4"` or `"d6+1"`), a `save` (the sheet roll its targets are asked to roll against it, like `"Fortitude"`, in a pop-up) and an `onSave` (the name of the effect put instead on those who make it; none: nothing put). The `duration` may also be `"fight"` (until the fight ends) or `"scene"` (until the token leaves the scene).
+
+An effect may also change its bearer's resources through `res`, a list of up to 8 changes. Each change has a `resource` (the name of a table resource), a `value` (a whole number, not 0, up to ±9999, or dice like `"1d4"`: rolled when it's put on, or each turn) and a `when`:
+
+- `"while"`: the value is given when the effect is put on and taken back when it ends. A bar grows in both its maximum and its current value, so a shield of 10 on an empty "Temp HP" bar becomes 10/10. A value goes up or down.
+- `"turn"`: the value is added at the end of each of its bearer's turns. A bar stays between 0 and its maximum. Use it for healing or mana auras, or with a minus for poison.
+
+`spent: true` makes the effect end once the bars it gave are emptied, which is how a shield works. List the shield's resource first in the damage order (`targets.soak`) so that damage goes through it first.
+
+```json
+{ "name": "Shield", "mods": [], "duration": "fight", "spent": true, "res": [{ "resource": "Temp HP", "value": 10, "when": "while" }] }
+``` Effects merge by name with the table's: one with the same name takes the file's mods, new ones are added, and the table's others stay. They also go into the master's effects file, when they have a cloud.
 
 ## targets
 

@@ -62,6 +62,23 @@ Each entry:
 | `text` | What is written about it (a power's description, a spell's details), up to 4000 characters; it opens under the entry when the label is clicked. Line breaks are kept. |
 | `parts` | What a total is made of, e.g. a skill: `[{ "label": "DEX", "of": "Dexterity" }, { "label": "½ level", "value": 8 }, { "label": "trained", "value": 6, "check": true, "on": true }]`. Each part has a `label` and either `of` (another entry's label: its `value`, or its `roll`) or a number `value`; `check` makes it a box, counted only when `on`. The entry's `roll` is the sum, worked out again whenever a part changes. Up to 12 parts. |
 
+**Formulas:** an entry can work its numbers out from other entries. A `value` that starts with `=` is a formula
+(`"=10+floor(%Nível/2)+%Destreza+4"`); `roll`, `damage` and `max` are formulas whenever they name an entry
+(`"+%Luta+2"`, `"1d8+%Força"`, `"=%Constituição*4"`).
+- `%Name` is that entry's number: its `value`, or else its `roll`. `%{Two words}` or `%"Two words"` holds a name with spaces. Names match
+  in any case, with or without accents, and a part's short label counts too (`%DES` for a part `{ "label": "DES", "of": "Destreza" }`).
+- Any entry can be named, in any section: an item in *Equipment* whose value is `4` (an armor), an ability whose value
+  is `2`, so a defense can be `"=10+floor(%Nível/2)+%Armadura+%{Proficiência em armadura leve}"`. An entry with nothing
+  written in it counts as 0 (take an item off by clearing its value); one with words in it can't be added.
+- You can use numbers, `+ - * /`, brackets, and `floor ceil round abs min max`.
+- Dice can only be added or multiplied by a number: `2*(1d6+1)` gives `2d6+2`. `max` and anything inside a function can't hold dice.
+- A formula that can't be worked out (a missing name, a loop, a typo) shows `?` in red, and its tooltip says why.
+- Typing a number over a formula at the table replaces it for that character. Typing `=…` there writes a new formula.
+- Model sheets keep the formulas.
+
+The chat's roll pop-up (`/r atk`, `/r save`) takes `%Name` too, e.g. `1d20+%Luta`. The names come from the roller's sheet
+and token.
+
 **Token resources:** an entry whose `label` is the name of one of the table's resources (Game master panel → Tokens, e.g.
 `HP`, `PM`, `Defense`) fills it on the token when it's empty: a bar takes `value` and `max`, a single value takes `value`.
 

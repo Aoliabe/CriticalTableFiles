@@ -17,6 +17,8 @@ Anything after the expression is its **label** (`sword`).
 | `d%` | `1d100` |
 | `4dF` | Fate dice: each is −1, 0 or +1 |
 
+Around the whole expression, `max( )`, `min( )` or `avg( )` show each die at its highest, lowest or middle instead of rolling it: `max(2d8+2)` is 18, `min(2d8+2)` is 4, `avg(2d8+2)` is 11 (the average rounds down). Those dice don't explode or roll again.
+
 At most 100 dice per group as written, and 200 counting the ones that explode or are rolled again. Dice have 2 to 1000 sides. An expression has at most 20 parts.
 
 ## After the dice

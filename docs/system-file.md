@@ -93,6 +93,8 @@ An effect may also change its bearer's resources through `res`, a list of up to 
 
 `spent: true` makes the effect end once the bars it gave are emptied, which is how a shield works. List the shield's resource first in the damage order (`targets.soak`) so that damage goes through it first.
 
+`turn` changes its bearer's turn economy (`turns`): a list of up to 4 changes, each part once. `part` is `"moves"`, `"actions"`, `"bonus"` or `"reactions"`; `value` is added to it (−9 to 9, not 0), or with `set: true` the part becomes `value` (0 to 9). Adds come first, then a set overrules them (several sets: the lowest wins), so `[{ "part": "actions", "value": 0, "set": true }]` (Paralyzed) beats `[{ "part": "actions", "value": 1 }]` (Hasted).
+
 ```json
 { "name": "Shield", "mods": [], "duration": "fight", "spent": true, "res": [{ "resource": "Temp HP", "value": 10, "when": "while" }] }
 ``` Effects merge by name with the table's: one with the same name takes the file's mods, new ones are added, and the table's others stay. They also go into the master's effects file, when they have a cloud.

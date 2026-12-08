@@ -61,6 +61,7 @@ Each entry:
 | `threat`, `times` | An attack's critical: from this number on (default 20), and its multiplier (default 2). |
 | `text` | What is written about it (a power's description, a spell's details), up to 4000 characters; it opens under the entry when the label is clicked. Line breaks are kept. |
 | `use` | A chat command for a power, spell or item: `"/r heal 2d8+%Sabedoria"`, `"/r atk 1d10+%Magia Raio"`, `"/r save Fortitude"`. Its chat button (💬) says the entry in the chat, then opens the roll pop-up with it filled in, the character's token rolling; targets, resource and costs are picked there. |
+| `cost` | What using it costs whoever rolls, written like an effect's cost: `[{ "resource": "PM", "value": 10 }]`. The roll pop-up opens with it filled in (from the attack button or the `use` button), and it is paid when the roll is made. `resource` is the name of one of the table's resources; `"each": true` makes it a cost paid on each of the roller's turns while the effects last. Up to 4. |
 | `check`, `on` | `"check": true` makes the entry a box that can be turned on and off: an armor taken off, a spell like *Mage armor* not cast. Off, it counts as 0 in every formula and part; `on: true` starts it on (left out, it starts off). |
 | `parts` | What a total is made of, e.g. a skill: `[{ "label": "DEX", "of": "Dexterity" }, { "label": "½ level", "value": 8 }, { "label": "trained", "value": 6, "check": true, "on": true }]`. Each part has a `label` and either `of` (another entry's label: its `value`, or its `roll`) or a number `value`, which may be a formula (`"=floor(%Nível/2)"`, `"+%{Forma Selvagem}"`); `check` makes it a box, counted only when `on`. The entry's `roll` is the sum, worked out again whenever a part changes. Up to 12 parts. |
 
@@ -92,6 +93,20 @@ own values: while an effect is on the token, an entry it changes shows the value
 how (`=5+%Agilidade+%Armadura = 12 · Enfraquecido −5 → 7`). Formulas that use the entry change with it, and sharing it to
 chat says `Defesa 7 (Enfraquecido −5)`. What a resource gives while it lasts goes to the entry of the same name (a bar's
 max). Damage, heals and costs are written into the sheet for the resources set to (System → Resources, the sheet button).
+
+**Attacks in the roll pop-up ("/r atk", or the dice by the chat box):** under *Who rolls*, *Sheet attack* lists that
+token's `"kind": "attack"` entries; picking one fills the pop-up as the sheet's own attack button does:
+
+| In the pop-up | From the entry |
+|---|---|
+| Attack test | `roll` (`"+5"` adds to the table's dice; `"1d20+%Luta"` as written). Shown when System → Targets has a defense. No `roll`: *no test*. |
+| Critical | `threat` and `times` |
+| Damage | `damage`; with none, *no damage* is ticked |
+| Costs | `cost` (only resources the table has) |
+| Label in the chat | `Token: label` |
+
+Picked at the table, not in the file: the damage type or element, extra damage parts, the attribute the damage adds (System
+→ "damage adds from"), the resource it hits, targets and areas, and effects.
 
 **Changing it at the table:** with the sheet's ✎ on, whoever plays the character can change any entry, tick boxes, add
 entries to a section (an attack in a section that has attacks), remove them, and write in the notes. The changes are kept
